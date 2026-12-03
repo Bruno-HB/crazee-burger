@@ -1,16 +1,18 @@
-import { useState } from "react";
+import { useContext } from "react";
 import styled from "styled-components";
 import { fakeMenu2 } from "../../../../../fakeData/fakeMenu";
+import OrderContext from "../../../../../context/OrderContext";
 import { theme } from "../../../../../theme";
 import { formatPrice } from "../../../../../utils/maths";
 import Card from "../../../../reusable-ui/Card";
 
 export default function Menu() {
-  const [menu, setMenu] = useState(fakeMenu2);
+  const { addToBasket } = useContext(OrderContext);
 
   return (
     <MenuStyled>
-      {menu.map(({ id, title, imageSource, price }) => {
+      {fakeMenu2.map((product) => {
+        const { id, title, imageSource, price } = product;
         return (
           <Card
             key={id}
@@ -18,6 +20,7 @@ export default function Menu() {
             title={title}
             imageSource={imageSource}
             leftDescription={formatPrice(price)}
+            onAdd={() => addToBasket(product)}
           />
         );
       })}

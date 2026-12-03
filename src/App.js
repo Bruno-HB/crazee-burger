@@ -10,8 +10,21 @@ function App() {
   const [isModeAdmin, setisModeAdmin] = useState(false);
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [currentTabSelected, setCurrentTabSelected] = useState("add");
+  const [basket, setBasket] = useState([]);
 
   // comportements
+  const addToBasket = (product) => {
+    setBasket((currentBasket) => {
+      const isAlreadyInBasket = currentBasket.some(({ id }) => id === product.id);
+      if (!isAlreadyInBasket) {
+        return [...currentBasket, { ...product, quantity: 1 }];
+      }
+      return currentBasket.map((item) =>
+        item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
+      );
+    });
+  };
+
   const orderContextValue = {
     isModeAdmin,
     setisModeAdmin,
@@ -19,6 +32,8 @@ function App() {
     setIsCollapsed,
     currentTabSelected,
     setCurrentTabSelected,
+    basket,
+    addToBasket,
   };
   // affichage
 
