@@ -4,6 +4,7 @@ import OrderPage from "./components/pages/order/OrderPage";
 import ErrorPage from "./components/pages/error/ErrorPage";
 import OrderContext from "./context/OrderContext";
 import { useState } from "react";
+import { fakeMenu2 } from "./fakeData/fakeMenu";
 
 function App() {
   // state
@@ -11,6 +12,7 @@ function App() {
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [currentTabSelected, setCurrentTabSelected] = useState("add");
   const [basket, setBasket] = useState([]);
+  const [menu, setMenu] = useState(fakeMenu2);
 
   // comportements
   const addToBasket = (product) => {
@@ -25,6 +27,16 @@ function App() {
     });
   };
 
+  const addProduct = (product) => {
+    setMenu((currentMenu) => {
+      const nextId = Math.max(0, ...currentMenu.map(({ id }) => id)) + 1;
+      return [
+        ...currentMenu,
+        { ...product, id: nextId, quantity: 0, isAvailable: true, isAdvertised: false },
+      ];
+    });
+  };
+
   const orderContextValue = {
     isModeAdmin,
     setisModeAdmin,
@@ -32,6 +44,8 @@ function App() {
     setIsCollapsed,
     currentTabSelected,
     setCurrentTabSelected,
+    menu,
+    addProduct,
     basket,
     addToBasket,
   };

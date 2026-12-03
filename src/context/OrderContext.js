@@ -10,6 +10,9 @@ export default createContext({
   currentTabSelected: "",
   setCurrentTabSelected: () => {},
 
+  menu: [],
+  addProduct: () => {},
+
   basket: [],
   addToBasket: () => {},
 });

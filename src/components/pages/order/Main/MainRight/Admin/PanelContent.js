@@ -3,6 +3,7 @@ import styled from "styled-components";
 import { theme } from "../../../../../../theme";
 import OrderContext from "../../../../../../context/OrderContext";
 import { tabsConfig } from "./tabsConfig";
+import AddProductForm from "./AddProductForm";
 
 export default function PanelContent() {
   //state
@@ -13,13 +14,17 @@ export default function PanelContent() {
   //affichage
   return (
     <PanelContentStyled>
-      <p>{tabSelected.label && tabSelected.label}</p>
+      {tabSelected.index === "add" ? (
+        <AddProductForm />
+      ) : (
+        <p>{tabSelected.label && tabSelected.label}</p>
+      )}
     </PanelContentStyled>
   );
 }
 
 const PanelContentStyled = styled.div`
-  height: 250px;
+  min-height: 250px;
   background-color: ${theme.colors.white};
   border: 1px solid ${theme.colors.greyLight};
   box-shadow: ${theme.shadows.subtle};
