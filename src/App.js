@@ -13,6 +13,7 @@ function App() {
   const [currentTabSelected, setCurrentTabSelected] = useState("add");
   const [basket, setBasket] = useState([]);
   const [menu, setMenu] = useState(fakeMenu2);
+  const [selectedProductId, setSelectedProductId] = useState(null);
 
   // comportements
   const addToBasket = (product) => {
@@ -43,6 +44,11 @@ function App() {
     );
   };
 
+  const selectProduct = (productId) => {
+    setSelectedProductId(productId);
+    setCurrentTabSelected("edit");
+  };
+
   const orderContextValue = {
     isModeAdmin,
     setisModeAdmin,
@@ -53,6 +59,8 @@ function App() {
     menu,
     addProduct,
     updateProduct,
+    selectedProductId,
+    selectProduct,
     basket,
     addToBasket,
   };

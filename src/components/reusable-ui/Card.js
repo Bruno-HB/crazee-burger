@@ -2,9 +2,14 @@ import styled from "styled-components";
 import { theme } from "../../theme";
 import PrimaryButton from "./PrimaryButton";
 
-export default function Card({ title, imageSource, leftDescription, onAdd }) {
+export default function Card({ title, imageSource, leftDescription, onAdd, onSelect }) {
+  const handleAddClick = (event) => {
+    event.stopPropagation();
+    onAdd();
+  };
+
   return (
-    <CardStyled>
+    <CardStyled className={onSelect ? "selectable" : undefined} onClick={onSelect}>
       <div className="image">
         <img src={imageSource} alt={title} />
       </div>
@@ -13,7 +18,7 @@ export default function Card({ title, imageSource, leftDescription, onAdd }) {
         <div className="description">
           <div className="left-description">{leftDescription}</div>
           <div className="right-description">
-            <PrimaryButton className="primary-button" label="Ajouter" onClick={onAdd} />
+            <PrimaryButton className="primary-button" label="Ajouter" onClick={handleAddClick} />
           </div>
         </div>
       </div>
@@ -31,6 +36,10 @@ const CardStyled = styled.div`
   padding-bottom: 10px;
   box-shadow: -8px 8px 20px 0px rgb(0 0 0 / 20%);
   border-radius: ${theme.borderRadius.extraRound};
+
+  &.selectable {
+    cursor: pointer;
+  }
 
   .image {
     width: 100%;

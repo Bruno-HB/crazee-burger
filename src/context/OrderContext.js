@@ -12,6 +12,9 @@ export default createContext({
 
   menu: [],
   addProduct: () => {},
+  updateProduct: () => {},
+  selectedProductId: null,
+  selectProduct: () => {},
 
   basket: [],
   addToBasket: () => {},

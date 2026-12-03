@@ -6,7 +6,7 @@ import { formatPrice } from "../../../../../utils/maths";
 import Card from "../../../../reusable-ui/Card";
 
 export default function Menu() {
-  const { menu, addToBasket } = useContext(OrderContext);
+  const { menu, addToBasket, isModeAdmin, selectProduct } = useContext(OrderContext);
 
   return (
     <MenuStyled>
@@ -20,6 +20,7 @@ export default function Menu() {
             imageSource={imageSource}
             leftDescription={formatPrice(price)}
             onAdd={() => addToBasket(product)}
+            onSelect={isModeAdmin ? () => selectProduct(id) : undefined}
           />
         );
       })}
