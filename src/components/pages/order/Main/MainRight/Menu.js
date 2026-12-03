@@ -15,7 +15,6 @@ export default function Menu() {
           <Card
             key={id}
             id={id}
-            onClick={handleClickDeleteButton}
             title={title}
             imageSource={imageSource}
             leftDescription={formatPrice(price)}
