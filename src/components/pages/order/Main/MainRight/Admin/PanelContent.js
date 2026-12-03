@@ -4,6 +4,7 @@ import { theme } from "../../../../../../theme";
 import OrderContext from "../../../../../../context/OrderContext";
 import { tabsConfig } from "./tabsConfig";
 import AddProductForm from "./AddProductForm";
+import EditProductForm from "./EditProductForm";
 
 export default function PanelContent() {
   //state
@@ -14,11 +15,8 @@ export default function PanelContent() {
   //affichage
   return (
     <PanelContentStyled>
-      {tabSelected.index === "add" ? (
-        <AddProductForm />
-      ) : (
-        <p>{tabSelected.label && tabSelected.label}</p>
-      )}
+      {tabSelected.index === "add" && <AddProductForm />}
+      {tabSelected.index === "edit" && <EditProductForm />}
     </PanelContentStyled>
   );
 }

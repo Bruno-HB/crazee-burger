@@ -37,6 +37,12 @@ function App() {
     });
   };
 
+  const updateProduct = (productId, changes) => {
+    setMenu((currentMenu) =>
+      currentMenu.map((product) => (product.id === productId ? { ...product, ...changes } : product))
+    );
+  };
+
   const orderContextValue = {
     isModeAdmin,
     setisModeAdmin,
@@ -46,6 +52,7 @@ function App() {
     setCurrentTabSelected,
     menu,
     addProduct,
+    updateProduct,
     basket,
     addToBasket,
   };
